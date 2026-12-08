@@ -37,6 +37,8 @@ export interface PmItem {
   detail: { paras: string[]; sources: { label: string; url: string }[] };
   /** klucz techniczny (do testów): np. „saturates”, „e251” */
   key?: string;
+  /** owady: same nazwy wykrytych składników (do zdania „Ocena 0: wykryto składnik z owadów – …”) */
+  names?: string;
 }
 
 export interface Conclusions {
@@ -266,9 +268,16 @@ export function buildConclusions(r: Report, lang: Lang, o: ConclusionOpts): Conc
   // wiersze „dlaczego taka ocena”
   const lines: Conclusions['lines'] = [];
   const down = minus.filter((m) => m.inScore).map((m) => m.label);
+  // potwierdzony składnik z owadów: pierwsze zdanie mówi wprost, że ocena to 0 z tego powodu
+  const insectZero = r.score?.band === 'insect' ? minus.find((m) => m.kind === 'insect' && m.tier === 'red') : undefined;
   const out = minus.filter((m) => !m.inScore && m.kind === 'nutrient').map((m) => m.title);
   if (r.score) {
-    if (down.length) lines.push({ cls: 'down', text: t('pm_line_down', { list: down.slice(0, 5).join(', ') }) });
+    if (insectZero) {
+      const names = insectZero.names ?? insectZero.label;
+      lines.push({ cls: 'down', text: t('pm_line_insect_zero', { names }) });
+      const others = down.filter((d) => d !== insectZero.label);
+      if (others.length) lines.push({ cls: 'down', text: t('pm_line_down_other', { list: others.slice(0, 5).join(', ') }) });
+    } else if (down.length) lines.push({ cls: 'down', text: t('pm_line_down', { list: down.slice(0, 5).join(', ') }) });
     else lines.push({ cls: 'down', text: t('pm_line_down_none') });
     if (!nutriInScore && food) {
       const miss = r.nutriMissing.map((k) => t('pm_n_' + k).toLowerCase());

@@ -39,8 +39,10 @@ describe.skipIf(!FILES.length)('2w1: produkty z OFF – owady i ocena zgodne', (
       const plus = r.c.plus.filter((m) => m.kind === 'insect');
       if (r.ins.verdict === 'red') {
         expect(minus.length, f).toBe(1);
-        if (s) expect(s.value, f).toBeLessThanOrEqual(24);
+        expect(s?.value, f).toBe(0);
+        expect(s?.band, f).toBe('insect');
       } else if (r.ins.verdict === 'green') {
+        expect(s?.band, f).not.toBe('insect');
         expect(plus.length, f).toBe(1);
         expect(minus.length, f).toBe(0);
       } else expect(minus.length + plus.length, f).toBe(0);
@@ -52,13 +54,31 @@ describe.skipIf(!FILES.length)('2w1: produkty z OFF – owady i ocena zgodne', (
 });
 
 describe('2w1: składy z owadami i bez', () => {
-  it('karmin / szelak / świerszcz → czerwony Minus, ocena ≤ 24, linia powodu', () => {
+  it('karmin / szelak / świerszcz → czerwony Minus, ocena 0, „Nie kupuj – składnik z owadów”, linia „Ocena 0: …”', () => {
     for (const txt of ['Sugar, colour: carmine (E120), water', 'Flour, cricket powder (Acheta domesticus), salt', 'Glaze: shellac (E904), sugar', 'Cukier, barwnik: koszenila, woda']) {
       const r = run(null, [{ text: txt, source: 'test' }]);
       expect(r.ins.verdict, txt).toBe('red');
       expect(r.c.minus.some((m) => m.kind === 'insect' && m.tier === 'red' && m.inScore), txt).toBe(true);
-      if (r.report.score) expect(r.report.score.value, txt).toBeLessThanOrEqual(24);
+      expect(r.report.score?.value, txt).toBe(0);
+      expect(r.report.score?.band, txt).toBe('insect');
+      const first = r.c.lines.find((l) => l.cls === 'down')?.text ?? '';
+      expect(first, txt).toMatch(/^Ocena 0: wykryto składnik z owadów – .+/);
+      expect(r.html, txt).toContain('Nie kupuj – składnik z owadów');
+      const en = run(null, [{ text: txt, source: 'test' }], 'en');
+      expect(en.c.lines.find((l) => l.cls === 'down')?.text ?? '', txt).toMatch(/^Score 0: insect-derived ingredient found – .+/);
+      expect(en.html, txt).toContain('Don’t buy – insect ingredient');
     }
+  });
+  it('owady „nie da się ustalić” → ocena się nie zeruje', () => {
+    const r = run(null, [{ text: '', source: 'test' }]);
+    expect(r.ins.verdict).toBe('unknown');
+    expect(r.report.score?.band).not.toBe('insect');
+  });
+  it('kosmetyk z CI 75470 → ocena 0', () => {
+    const r = run(null, [{ text: 'Aqua, Glycerin, CI 75470, Parfum', source: 'test' }], 'pl', 'cosmetic');
+    expect(r.ins.verdict).toBe('red');
+    expect(r.report.score?.value).toBe(0);
+    expect(r.report.score?.band).toBe('insect');
   });
   it('E124 „czerwień koszenilowa A” (syntetyczna) nie jest owadem, a skaner toksyn ją widzi', () => {
     const r = run(null, [{ text: 'Cukier, barwnik: czerwień koszenilowa A (E124), woda', source: 'test' }]);

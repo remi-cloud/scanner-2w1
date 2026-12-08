@@ -146,3 +146,8 @@ main.scanner.cam-failed .laser { display: none; }
 #cx-ph h4 { margin: .8rem 0 .2rem; font-size: .95rem; }
 .cx-ph-adv summary { cursor: pointer; font-weight: 600; }
 .cx-ph-adv { border-left: 4px solid #d9822b; padding: .3rem .7rem; margin: .5rem 0; background: rgba(217,130,43,.08); border-radius: 6px; }
+
+/* Ocena 0 – potwierdzony składnik z owadów: czerwony pierścień i czerwona etykieta „Nie kupuj – składnik z owadów” */
+.cx-score.b-insect { --c: #b91c1c; }
+.cx-mini.b-insect { background: #b91c1c; }
+@media (prefers-color-scheme: dark) { .cx-score.b-insect { --c: #f87171; } }

@@ -37,7 +37,15 @@ describe('score formula', () => {
     expect(foodScore({ nutriGrade: null, nova: null, reds: 0, ambers: 0, ingredientsKnown: false })).toBeNull();
   });
   it('insect and water caps', () => {
-    expect(foodScore({ nutriGrade: 'a', nova: 1, reds: 0, ambers: 0, ingredientsKnown: true, insect: 'red' })!.value).toBe(24);
+    // potwierdzony składnik z owadów → ocena 0 („zero, nie kupuję”)
+    const z = foodScore({ nutriGrade: 'a', nova: 1, reds: 0, ambers: 0, ingredientsKnown: true, insect: 'red' })!;
+    expect(z.value).toBe(0);
+    expect(z.band).toBe('insect');
+    expect(z.caps).toContain('insect_zero');
+    // „nie da się ustalić” nie zeruje oceny
+    const u = foodScore({ nutriGrade: 'a', nova: 1, reds: 0, ambers: 0, ingredientsKnown: true, insect: 'unknown' })!;
+    expect(u.value).toBe(100);
+    expect(u.band).toBe('excellent');
     expect(foodScore({ nutriGrade: 'a', nova: 1, reds: 0, ambers: 0, ingredientsKnown: true, insect: 'amber' })!.value).toBe(49);
     expect(foodScore({ nutriGrade: 'a', nova: 1, reds: 0, ambers: 0, ingredientsKnown: true, waterOverLimit: true })!.value).toBe(24);
   });

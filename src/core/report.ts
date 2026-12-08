@@ -11,7 +11,7 @@ import { ct, type Lang } from './i18n';
 import { buildConclusions, conclusionsHtml, type PmItem } from './conclusions';
 import { nutritionFrom, type Nutrition, type NutrientRow } from './nutrition';
 import { ALLERGENS, FSA, RI, SRC, WHO, fixText } from './refs';
-import { foodScore, ingredientScore, type Score } from './score';
+import { foodScore, ingredientScore, zeroForInsects, type Score } from './score';
 import type { Prefs } from './store';
 
 export type Mode = 'food' | 'drinks' | 'cosmetic' | 'household';
@@ -155,6 +155,9 @@ export function buildReport(inp: ReportInput): Report {
     score = mode === 'household' ? (hazards.h.length > 0 ? ingredientScore(reds, ambers, true) : null) : ingredientScore(reds, ambers, ingredientsKnown);
   }
 
+  // potwierdzony składnik z owadów → ocena 0 we wszystkich kategoriach (żywność liczy to już w foodScore; tu kosmetyki, chemia i brak oceny)
+  if (inp.insect?.verdict === 'red' && score?.band !== 'insect') score = zeroForInsects(score);
+
   // ostrzeżenia prawne (dla wszystkich)
   const legal: string[] = [];
   if (caffeine) {
@@ -268,7 +271,7 @@ export function scoreHtml(r: Report, lang: Lang, between = ''): string {
   const caps = s.caps.map((c) => `<p class="cx-cap">${esc(t('cap_' + c))}</p>`).join('');
   return `<section class="cx-score b-${s.band}" aria-live="polite">
     <div class="cx-ring" role="img" aria-label="${s.value}/100" style="--p:${s.value}"><span>${s.value}</span><small>/100</small></div>
-    <div class="cx-sc-text"><h2>${esc(t('band_' + s.band))}</h2><p>${esc(t('verdict_' + s.band))}</p>${s.partial ? `<p class="cx-fine">${esc(t('score_partial'))}</p>` : ''}</div>
+    <div class="cx-sc-text"><h2>${esc(t('band_' + s.band))}</h2><p>${esc(t('verdict_' + s.band))}</p>${s.partial && s.band !== 'insect' ? `<p class="cx-fine">${esc(t('score_partial'))}</p>` : ''}</div>
   </section>${between}
   <ul class="cx-comps">${comp}</ul>${caps}<p class="cx-fine">${esc(t('verdict_note'))}</p>`;
 }

@@ -90,7 +90,7 @@ describe.skipIf(!have)('samokontrola: ocena = Minusy/Plusy = dane', () => {
       }
       if (s?.caps.length) expect(s.value, f).toBeLessThanOrEqual(49);
       // podpis „limit 24” tylko gdy naprawdę obniżył
-      for (const cap of s?.caps ?? []) expect(['red', 'water', 'insect_red', 'insect_amber']).toContain(cap);
+      for (const cap of s?.caps ?? []) expect(['red', 'water', 'insect_red', 'insect_amber', 'insect_zero']).toContain(cap);
 
       // liczba żółtych/czerwonych substancji w ocenie = liczba takich Minusów
       const subst = c.minus.filter((m) => (m.kind === 'additive' || m.kind === 'flag') && m.inScore);

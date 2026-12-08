@@ -7,14 +7,16 @@
  *              każdy „czerwony” → D = 0
  *   P (0–10) = przetworzenie NOVA z Open Food Facts: 1=10, 2=7, 3=4, 4=0
  *   Wynik = N + D + P. Gdy brakuje N lub P, wynik = (suma dostępnych) / (suma ich maksimów) × 100 i jest oznaczony „częściowy”.
- *   Ograniczenia: substancja „czerwona” → maks. 24; (skaner owadów) składnik z owadów → maks. 24, możliwy → maks. 49;
+ *   Ograniczenia: substancja „czerwona” → maks. 24; potwierdzony składnik z owadów → ocena 0 (decyzja użytkownika: „zero, nie kupuję”);
+ *   możliwy składnik owadzi → maks. 49;
  *   woda: parametr ponad limit UE → maks. 24.
  * Kosmetyki i chemia domowa (brak Nutri-Score): S = 100 − 50 × „czerwone” − 20 × „bursztynowe” (min. 0);
  *   „czerwone” → maks. 24. Dla chemii liczą się też zwroty H z etykiety (H300/310/330/340/350/360/370/372 = czerwone,
  *   pozostałe zdrowotne i środowiskowe H3xx/H4xx/EUH = bursztynowe). Bez listy składników – brak oceny.
  * Przedziały: 0–24 słaba, 25–49 przeciętna, 50–74 dobra, 75–100 bardzo dobra.
  */
-export type ScoreBand = 'poor' | 'fair' | 'good' | 'excellent';
+/** 'insect' = ocena 0 z powodu potwierdzonego składnika z owadów (etykieta „Nie kupuj – składnik z owadów”). */
+export type ScoreBand = 'poor' | 'fair' | 'good' | 'excellent' | 'insect';
 export interface ScoreComponent {
   key: 'nutri' | 'additives' | 'nova' | 'ingredients' | 'cap';
   points: number | null;
@@ -72,10 +74,27 @@ export function foodScore(i: FoodScoreInput): Score | null {
     }
   };
   if (i.reds > 0) cap(24, 'red');
-  if (i.insect === 'red') cap(24, 'insect_red');
-  else if (i.insect === 'amber') cap(49, 'insect_amber');
+  if (i.insect === 'red') {
+    // potwierdzony składnik z owadów → 0 (także gdy wynik był już niski); „nie da się ustalić” (unknown) nic nie zmienia
+    value = 0;
+    if (!caps.includes('insect_zero')) caps.push('insect_zero');
+  } else if (i.insect === 'amber') cap(49, 'insect_amber');
   if (i.waterOverLimit) cap(24, 'water');
-  return { value, band: bandOf(value), partial, components: parts, caps };
+  return { value, band: insectBand(i.insect) ?? bandOf(value), partial, components: parts, caps };
+}
+
+/** Przedział „insect” tylko przy potwierdzeniu (red). */
+export function insectBand(insect: FoodScoreInput['insect']): ScoreBand | null {
+  return insect === 'red' ? 'insect' : null;
+}
+
+/**
+ * Kosmetyki / chemia / brak oceny: potwierdzony składnik z owadów → 0.
+ * Gdy nie było oceny (brak danych), tworzymy ocenę 0 – składnik z owadów został potwierdzony w dostępnym tekście składu.
+ */
+export function zeroForInsects<T extends Score>(s: T | null): Score {
+  if (!s) return { value: 0, band: 'insect', partial: false, components: [], caps: ['insect_zero'] };
+  return { ...s, value: 0, band: 'insect', caps: s.caps.includes('insect_zero') ? s.caps : [...s.caps, 'insect_zero'] };
 }
 
 export function ingredientScore(reds: number, ambers: number, known: boolean): Score | null {

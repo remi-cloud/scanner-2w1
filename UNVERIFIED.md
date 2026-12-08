@@ -20,3 +20,8 @@ Nowe w wersji połączonej:
 4. **Rejestr FDA Philippines** nie ma kodów kreskowych – wyniki to „podobne wpisy” po marce i nazwie (bez zmian względem 2.4 / 3.4).
 5. **Łączenie historii** działa tylko pod tym samym adresem (localStorage jest osobny dla każdej domeny). Pod nowym adresem historia startuje pusta.
 6. „Nie znaleziono” składników z owadów opiera się wyłącznie na tekście etykiety / bazy – to nie jest gwarancja.
+
+## Aktualizacja (po decyzji „Zero nie kupuje”)
+Punkt 1 powyżej jest nieaktualny: potwierdzony składnik z owadów daje teraz ocenę **0** (nie limit 24), z etykietą „Nie kupuj – składnik z owadów”.
+Przy werdykcie „nie da się ustalić” ocena się nie zeruje. Produkty bez owadów, które mają 0 z innych powodów (np. szampon 6221155058522, Lucky Me 4807770270123),
+nadal mają etykietę „Słaba”.

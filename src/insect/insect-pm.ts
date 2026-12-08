@@ -31,7 +31,7 @@ export function insectPmItems(a: Analysis, lang: Lang): PmItem[] {
     return [{
       side: 'minus', kind: 'insect', tier: 'red', sev: -1, inScore: true, key: 'insect',
       title: names.slice(0, 3).join(', ') + (names.length > 3 ? '…' : '') + ' – ' + ct(lang, 'pm_insect_red').toLowerCase(),
-      label: names[0] + ' (' + ct(lang, 'tier_red') + ')', short: rt(groups[0]).explanation,
+      label: names[0] + ' (' + ct(lang, 'tier_red') + ')', names: names.join(', '), short: rt(groups[0]).explanation,
       detail: { paras: groups.map((g) => `${rt(g).title}: „${g.hit.matched}” (${g.hit.source}). ${rt(g).explanation}`), sources: [] },
     }];
   }
