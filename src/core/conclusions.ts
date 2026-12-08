@@ -286,8 +286,9 @@ export function buildConclusions(r: Report, lang: Lang, o: ConclusionOpts): Conc
     }
     if (food && mid.length) lines.push({ cls: 'mid', text: t('pm_line_mid', { list: mid.join(', ') }) });
     // „Podnosi ocenę” – tylko to, co faktycznie jest częścią punktacji (brak substancji z listy, Nutri-Score A/B, NOVA 1–2, owady)
+    // przy ocenie 0 wymuszonej przez składnik z owadów nie piszemy „Podnosi ocenę” (sprzeczność z „Ocena 0”); plusy zostają na liście Plusy
     const up = plus.filter((p) => p.inScore && p.kind !== 'nutrient').map((p) => p.label);
-    if (up.length) lines.push({ cls: 'up', text: t('pm_line_up', { list: up.slice(0, 4).join(', ') }) });
+    if (up.length && !insectZero) lines.push({ cls: 'up', text: t('pm_line_up', { list: up.slice(0, 4).join(', ') }) });
     const outPlus = plus.filter((p) => !p.inScore && p.kind === 'nutrient').map((p) => p.title);
     if (food && !nutriInScore && outPlus.length) lines.push({ cls: 'out', text: t('pm_line_out_plus', { list: outPlus.slice(0, 4).join(', ') }) });
   }

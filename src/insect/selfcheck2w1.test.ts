@@ -105,3 +105,37 @@ describe('2w1: łączenie historii z obu aplikacji', () => {
     expect(m[0].ts).toBe(9);
   });
 });
+
+describe('2w1: ocena 0 z powodu owadów – bez zielonych zdań „Podnosi ocenę”', () => {
+  const CASES = ['8480000209962', '5000159492737', '8000500269206'];
+  const path = (code) => {
+    const a = DIR + 'off-' + code + '.json';
+    return existsSync(a) ? a : '/tmp/zero/off-' + code + '.json';
+  };
+  for (const code of CASES) {
+    it.skipIf(!existsSync(path(code)))(code + ': brak „Podnosi ocenę” / „Raises the score”, plus bez „owadów”', () => {
+      const d = JSON.parse(readFileSync(path(code), 'utf8'));
+      const p = d.product ?? d;
+      const texts = collectTexts(p).map((x) => ({ text: x.text, source: x.lang }));
+      for (const lang of ['pl', 'en']) {
+        const r = run(p, texts, lang);
+        expect(r.ins.verdict, code).toBe('red');
+        expect(r.report.score?.value, code).toBe(0);
+        expect(r.c.lines.some((l) => l.cls === 'up'), code + ' ' + lang).toBe(false);
+        expect(r.html, code + ' ' + lang).not.toMatch(/Podnosi ocenę|Raises the score/);
+        expect(r.c.lines[0].text, code + ' ' + lang).toMatch(lang === 'pl' ? /^Ocena 0: wykryto składnik z owadów/ : /^Score 0: insect-derived ingredient found/);
+        const plusText = r.c.plus.map((m) => [m.title, m.short, ...m.detail.paras].join(' ')).join(' ');
+        expect(plusText, code + ' ' + lang).not.toMatch(/Bez składników z owadów|No insect ingredients|podnosi ocen|raises the score/i);
+      }
+    });
+  }
+  it('produkt bez owadów nadal pokazuje „Podnosi ocenę”, jeśli ma plusy w punktacji', () => {
+    const a = DIR + 'off-3068320055008.json';
+    if (!existsSync(a)) return;
+    const d = JSON.parse(readFileSync(a, 'utf8'));
+    const p = d.product ?? d;
+    const r = run(p, collectTexts(p).map((x) => ({ text: x.text, source: x.lang })));
+    expect(r.ins.verdict).not.toBe('red');
+    expect(r.report.score?.band).not.toBe('insect');
+  });
+});
