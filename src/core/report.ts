@@ -13,6 +13,7 @@ import { nutritionFrom, type Nutrition, type NutrientRow } from './nutrition';
 import { ALLERGENS, FSA, RI, SRC, WHO, fixText } from './refs';
 import { foodScore, ingredientScore, zeroForInsects, type Score } from './score';
 import type { Prefs } from './store';
+import { safeImageUrl } from './safe-img';
 
 export type Mode = 'food' | 'drinks' | 'cosmetic' | 'household';
 export type { Flag };
@@ -265,12 +266,12 @@ export function scoreHtml(r: Report, lang: Lang, between = ''): string {
       else label = t('comp_ingredients');
       const pts = c.points === null ? '–' : t('pts', { p: c.points, m: c.max });
       const pct = c.points === null ? 0 : Math.round((c.points / c.max) * 100);
-      return `<li><div class="cx-comp-h"><span>${esc(label)}</span><b>${esc(pts)}</b></div><div class="cx-bar"><i style="width:${pct}%"></i></div></li>`;
+      return `<li><div class="cx-comp-h"><span>${esc(label)}</span><b>${esc(pts)}</b></div><div class="cx-bar"><i data-w="${Number(pct)}"></i></div></li>`;
     })
     .join('');
   const caps = s.caps.map((c) => `<p class="cx-cap">${esc(t('cap_' + c))}</p>`).join('');
   return `<section class="cx-score b-${s.band}" aria-live="polite">
-    <div class="cx-ring" role="img" aria-label="${s.value}/100" style="--p:${s.value}"><span>${s.value}</span><small>/100</small></div>
+    <div class="cx-ring" role="img" aria-label="${s.value}/100" data-p="${Number(s.value)}"><span>${s.value}</span><small>/100</small></div>
     <div class="cx-sc-text"><h2>${esc(t('band_' + s.band))}</h2><p>${esc(t('verdict_' + s.band))}</p>${s.partial && s.band !== 'insect' ? `<p class="cx-fine">${esc(t('score_partial'))}</p>` : ''}</div>
   </section>${between}
   <ul class="cx-comps">${comp}</ul>${caps}<p class="cx-fine">${esc(t('verdict_note'))}</p>`;
@@ -309,7 +310,7 @@ export function nutritionHtml(r: Report, lang: Lang): string {
         row.perServing !== undefined && n.serving
           ? `<div class="cx-serv">${esc(t('perServing', { s: n.serving.size }))}: ${esc(row.key === 'energy' ? `${fmt(row.perServing, lang)} kJ` : `${fmt(row.perServing, lang)} g`)}${row.servingRiPct !== undefined ? ` · ${esc(t('ri_pct', { p: fmt(row.servingRiPct, lang) }))}` : ''}${row.servingHigh ? ` · <b>${esc(t('serving_high', { p: n.drink ? FSA.portionHighPct.drink : FSA.portionHighPct.food }))}</b>` : ''}</div>`
           : '';
-      const bar = row.riPct !== undefined ? `<div class="cx-bar ${row.band ? 'n-' + row.band : ''}"><i style="width:${Math.min(100, row.riPct)}%"></i></div>` : '';
+      const bar = row.riPct !== undefined ? `<div class="cx-bar ${row.band ? 'n-' + row.band : ''}"><i data-w="${Math.min(100, Number(row.riPct))}"></i></div>` : '';
       return `<li class="cx-nrow ${row.key === 'saturates' || row.key === 'sugars' ? 'sub' : ''}">
         <div class="cx-nh"><span>${esc(name)}</span><b>${esc(val)}</b></div>
         <div class="cx-nm">${band}${ri}${row.estimated ? `<span class="cx-fine">${esc(t('n_estimated_salt'))}</span>` : ''}</div>${bar}
@@ -578,7 +579,7 @@ export function alternativesListHtml(list: import('./alternatives').Alternative[
   if (!list.length) return `<p>${esc(t('alt_none'))}</p>`;
   return `<ul class="cx-alt">${list
     .map(
-      (a) => `<li>${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"/>` : '<span class="ph"></span>'}
+      (a) => `<li>${safeImageUrl(a.img) ? `<img src="${esc(safeImageUrl(a.img))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-rm/>` : '<span class="ph"></span>'}
       <div><div class="an">${esc(a.name)}</div>${a.brand ? `<div class="ab">${esc(a.brand)}</div>` : ''}
       <div class="am"><span class="cx-mini b-${a.score.band}">${a.score.value}</span>${a.grade ? ` Nutri-Score ${esc(a.grade.toUpperCase())}` : ''}${a.nova ? ` · NOVA ${a.nova}` : ''}</div>
       <div class="aa"><button type="button" class="link" data-code="${esc(a.code)}">${esc(t('alt_open'))}</button> · <a href="${esc(linkBase + a.code)}" target="_blank" rel="noopener noreferrer">Open Food Facts</a></div></div></li>`,

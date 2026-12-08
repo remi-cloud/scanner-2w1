@@ -2,6 +2,9 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(self), microphone=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob: https://images.openfoodfacts.org https://images.openbeautyfacts.org https://images.openproductsfacts.org; connect-src 'self' https://world.openfoodfacts.org https://world.openbeautyfacts.org https://world.openproductsfacts.org https://search.openfoodfacts.org https://verification.fda.gov.ph; worker-src 'self' blob:; media-src 'self' blob:; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /index.html
   Cache-Control: no-cache

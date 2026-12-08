@@ -15,3 +15,7 @@ Polecenia: `npm test`, `npm run build`, `PORT=4420 node server.mjs` (podgląd lo
 E2E: `node e2e/products.mjs <url> webkit|chromium [katalog_zrzutów]`, `node e2e/e2e-camera.mjs <url> x webkit|chromium <prefiks>`, `node e2e/ocr-insect.mjs <url>`, `node e2e/compare.mjs <toksyn> <owady>`.
 
 Nie wdrożone – brak zgody na publikację.
+
+Bezpieczeństwo (gałąź qa-fixes-2026-12-08): `public/_headers` ustawia CSP (bez 'unsafe-inline'; skrypty i style tylko z własnej domeny, 'wasm-unsafe-eval' dla zxing/tesseract), frame-ancestors 'none' + X-Frame-Options: DENY, HSTS.
+Dlatego w HTML nie wolno używać atrybutów `style=` ani `onerror=` – paski/pierścień mają `data-w` / `data-p`, a obrazy `data-rm` (obsługa w `src/core/safe-img.ts`). Obrazy produktów tylko z https://images.open{food,beauty,products}facts.org.
+Wdrożenie: `_headers` NIE jest częścią manifestu plików – przy tworzeniu wdrożenia (POST …/pages/projects/<nazwa>/deployments) trzeba dołączyć go jako osobne pole formularza `_headers`. `scripts/pages-upload.mjs` tylko wgrywa pliki i go pomija.

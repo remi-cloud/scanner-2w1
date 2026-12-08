@@ -1,4 +1,4 @@
-/** Preferencje i historia – wyłącznie w localStorage tego urządzenia (bez konta, nic nie wysyłamy). */
+/** Preferencje i historia – wyłącznie w localStorage tego urządzenia (bez konta; do baz produktów wysyłany jest tylko numer kodu, patrz ui_history_note). */
 export interface Prefs {
   allergens: string[];
   vegan: boolean;

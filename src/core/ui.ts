@@ -1,6 +1,7 @@
 /** Wspólne fragmenty ekranów: historia, preferencje, „nie znaleziono”, wzór oceny na stronie „O aplikacji”. */
 import { ct, type Lang } from './i18n';
 import { ALLERGENS } from './refs';
+import { safeImageUrl } from './safe-img';
 import { clearHistory, loadHistory, loadPrefs, savePrefs, type HistoryItem, type Prefs } from './store';
 
 const esc = (s: unknown) =>
@@ -13,7 +14,7 @@ export function historyHtml(lang: Lang, items: HistoryItem[] = loadHistory()): s
     ? `<ul class="cx-hist">${items
         .map(
           (h) => `<li><button type="button" data-code="${esc(h.code)}" data-mode="${esc(h.mode)}">
-        ${h.img ? `<img src="${esc(h.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"/>` : '<span class="ph"></span>'}
+        ${safeImageUrl(h.img) ? `<img src="${esc(safeImageUrl(h.img))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-rm/>` : '<span class="ph"></span>'}
         <span class="hn"><b>${esc(h.name || h.code)}</b><small>${esc([h.brand, h.code, fmt.format(new Date(h.ts))].filter(Boolean).join(' · '))}</small></span>
         ${h.score !== null && h.score !== undefined ? `<span class="cx-mini b-${esc(h.band)}">${h.score}</span>` : '<span class="cx-mini">–</span>'}
       </button></li>`,

@@ -27,6 +27,7 @@ import { analyze as analyzeInsects, detectInText as detectInsectsInText, type An
 import { groupHits as groupInsectHits, insectPmItems, ruleTextFor } from './insect/insect-pm';
 import { t as ti } from './insect/i18n';
 import { migrateLegacyStorage } from './migrate';
+import { installDynStyles, installImageFallback, safeImageUrl } from './core/safe-img';
 import { detectorCategory, MODES, modeFromSource, type Mode } from './product';
 import {
   evaluateWater, waterPmItems, guessWaterType, INSTRUMENT_EN, isWaterProduct, normUnit, parseAmount, parseWaterText, toMgL, waterFromNutriments, waterKeyName, WATER, WATER_KEYS,
@@ -34,6 +35,8 @@ import {
 } from './water';
 
 const app = document.getElementById('app')!;
+installImageFallback();
+installDynStyles();
 /** Skaner produktów 1.0 = Skaner toksyn 2.4 + Skaner owadów 3.4 w jednej aplikacji (jedno skanowanie, jeden wynik). */
 const APP_VERSION = '1.0';
 migrateLegacyStorage();
@@ -877,7 +880,7 @@ function showResult(v: ResultView, keepScroll = false) {
   const title = p ? productTitle(p) : '';
   const productCard = p
     ? `<div class="product">
-         ${typeof p.image_front_small_url === 'string' ? `<img src="${esc(p.image_front_small_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />` : ''}
+         ${safeImageUrl(p.image_front_small_url) ? `<img src="${esc(safeImageUrl(p.image_front_small_url) ?? "")}" alt="" loading="lazy" referrerpolicy="no-referrer" data-rm />` : ''}
          <div>
            <div class="pname">${esc(title || t('noName'))}</div>
            ${p.brands ? `<div class="pbrand">${esc(String(p.brands))}</div>` : ''}
