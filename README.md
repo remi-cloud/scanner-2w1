@@ -1,22 +1,17 @@
-# Skaner toksyn / Toxin scanner (PWA)
+# Skaner produktów 1.0 (2w1)
 
-Vite + vanilla TypeScript. Skan EAN (BarcodeDetector → ZXing, zdjęcie kodu, ręczny numer), bazy Open Food Facts / Open Beauty Facts / Open Products Facts,
-OCR Tesseract.js (94 języki, ładowane leniwie z tego samego origin), detektor substancji, porównanie wody butelkowanej z limitami.
-Kategorie: Żywność, Napoje, Kosmetyki, Chemia (przełącznik; kategoria z bazy albo z wyboru użytkownika).
+Skaner toksyn 2.4 (commit 7ea59f8) + Skaner owadów 3.4 (commit 5f7063d) w jednej aplikacji PWA: jedno skanowanie, jeden wynik.
+Bazą jest kod Skanera toksyn (najnowszy wspólny interfejs); logika owadów jest w `src/insect/`.
 
-## Dane
-- `data/substances.json`, `data/water-limits.json`, `data/drinks.json` (z `/workspace/toxic-scanner-research`), `data/UNVERIFIED.md` (czego nie udało się zweryfikować), `data/README.md` (metodyka).
-- `python3 scripts/build-dataset.py` → `src/dataset.json` (zwarty zestaw dla detektora). Nie dopisuj tu substancji ręcznie – dodaj je w pipeline badawczym, który weryfikuje każdą podstawę prawną w pobranym tekście.
-- Podstawa: UE (rozp. 1223/2009, 1333/2008, 872/2012, 1169/2011; dyrektywy 2020/2184 i 2003/40/WE), lista IARC. Bez FDA i Proposition 65. Bez ECHA SVHC i EFSA ADI (źródła niedostępne).
+- `src/insect/detector.ts`, `terms.ts` – detektor składników z owadów (słownik wielojęzyczny, E120, E904, CI 75470, gatunki owadów); poprawka E124.
+- `src/insect/insect-pm.ts` – pozycja owadów w Minusach/Plusach; `src/insect/i18n.ts` – teksty PL/EN (generowane: `tools/gen-insect-i18n.py`).
+- `src/main.ts` – jedno zapytanie do baz (OFF → OBF → OPF, warianty GTIN), z tych samych danych liczony jest skład/ocena i owady.
+  Wynik: pasek „Składniki z owadów: …” pod kartą produktu, potem ocena 0–100, powód, Minusy/Plusy (z owadami), szczegóły owadów, reszta raportu, kraj GS1, rejestr FDA Philippines.
+- `src/migrate.ts` – jednorazowe łączenie historii i preferencji z toksyn.* i owady.* (tylko ten sam adres).
+- `?lang=en` / `?lang=pl` w adresie – język startowy (zapamiętywany). Domyślnie polski.
+- `src/core/` – kopia /workspace/scanner-core/src (zmieniony 1 tekst o limitach w core/i18n.ts). sync.sh w scanner-core NIE nadpisuje tej kopii.
 
-## Polecenia
-- `npm test` – testy jednostkowe (detektor, woda, napoje, OCR/obraz, bazy).
-- `npm run build` – kopiuje zasoby OCR, `tsc --noEmit`, `vite build`, generuje `dist/sw.js` (wersja = hash powłoki).
-- `node server.mjs` – statyczny serwer `dist/` (PORT, domyślnie 4317).
-- `node scripts/pages-upload.mjs` – wgrywa brakujące pliki do Cloudflare Pages (direct upload; wymaga `CF_PAGES_UPLOAD_JWT_FILE`).
-- `node e2e/ui.cjs`, `node e2e/offline.cjs` – testy Playwright (BASE=adres serwera).
-- `tools/gen-i18n.py` – generuje `src/i18n.ts` (teksty PL/EN).
+Polecenia: `npm test`, `npm run build`, `PORT=4420 node server.mjs` (podgląd lokalny dist/).
+E2E: `node e2e/products.mjs <url> webkit|chromium [katalog_zrzutów]`, `node e2e/e2e-camera.mjs <url> x webkit|chromium <prefiks>`, `node e2e/ocr-insect.mjs <url>`, `node e2e/compare.mjs <toksyn> <owady>`.
 
-## Zasady wyniku
-Czerwony / żółty (w kodzie `amber`) / zielony / szary. Najgorsze trafienie wygrywa. Pod oceną: listy „Minusy” i „Plusy” (src/core/conclusions.ts) liczone z tych samych danych co ocena. Zielony = „Nie znaleziono substancji z listy” (nigdy „bezpieczne”).
-Czerwony = niedopuszczone w UE do tego użycia albo IARC grupa 1; żółty = dopuszczone z limitem lub ostrzeżeniem albo IARC 2A/2B (klasyfikacja zagrożenia, nie zakaz) – nigdy nie wnioskujemy przekroczenia stężenia z listy składników (wyjątek: woda, gdzie porównujemy liczby).
+Nie wdrożone – brak zgody na publikację.

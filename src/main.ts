@@ -785,11 +785,18 @@ function insectSourceLabel(src: string): string {
 /** Ten sam tekst składu i te same znaczniki z jednego zapytania do bazy – bez drugiego pobierania. */
 function insectAnalysis(v: ResultView): InsectAnalysis | null {
   if (!v.product && !v.texts.length) return null;
-  return analyzeInsects({
+  const a = analyzeInsects({
     texts: v.texts.map((x) => ({ text: x.text, source: insectSourceLabel(x.source) })),
     tagLists: v.tagLists.map((x) => ({ tags: x.tags, source: ti(x.source === 'additives' ? 'src_tags_add' : 'src_tags_ing') })),
     ocrConfidence: v.ocr?.confidence,
   });
+  // krótki, ale kompletny skład z bazy (np. woda: „Eau minérale naturelle”) – sprawdzony w całości, więc „nie znaleziono”, a nie „nie da się ustalić”.
+  // Próg „za mało słów” ma sens dla zdjęć (OCR), nie dla tekstu z bazy.
+  // To samo, gdy jeden z tekstów w bazie to „szum” (np. tabela minerałów zamiast składu), ale baza ma rozpoznaną listę składników (znaczniki).
+  const parsed = v.tagLists.some((x) => x.source !== 'additives' && (x.tags?.length ?? 0) > 0);
+  if (a.verdict === 'unknown' && !v.ocr && (a.quality.code === 'few' || a.quality.code === 'noise') && (parsed || v.texts.some((x) => x.text.trim().length >= 3)) && (a.quality.code === 'few' || parsed))
+    return { ...a, verdict: 'green' };
+  return a;
 }
 
 function insectNames(a: InsectAnalysis): string[] {
