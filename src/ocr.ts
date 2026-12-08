@@ -354,7 +354,7 @@ async function runOnce(
 
 /* ---------- wybór języków ---------- */
 
-export const LANG_CHOICE_KEY = 'toksyn.ocrLang';
+export const LANG_CHOICE_KEY = 'produkty.ocrLang';
 
 /** Wybór → lista kodów Tesseract. `choice`: „auto”, kod języka albo „preset:<id>”. */
 export function resolveChoice(choice: string, browserLangs: readonly string[]): string[] {

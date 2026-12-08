@@ -1,5 +1,5 @@
-import type { PmItem } from './core/conclusions';
-import { ct, type Lang } from './core/i18n';
+import type { PmItem } from '../core/conclusions';
+import { ct, type Lang } from '../core/i18n';
 import { RULES, type Analysis, type Hit, type RuleId } from './detector';
 import { RULE_EN, t } from './i18n';
 

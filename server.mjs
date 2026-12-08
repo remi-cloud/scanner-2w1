@@ -31,4 +31,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Nie znaleziono');
   }
-}).listen(port, '0.0.0.0', () => console.log(`Skaner toksyn: http://0.0.0.0:${port}`));
+}).listen(port, '0.0.0.0', () => console.log(`Skaner produktów: http://0.0.0.0:${port}`));

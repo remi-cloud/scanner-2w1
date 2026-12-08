@@ -12,7 +12,7 @@
  */
 
 import { DICT, SUBSTRING_LANGS, CLITIC_PREFIX, type RuleId } from './terms';
-import { fold, foldWithMap, type Folded } from './fold';
+import { fold, foldWithMap, type Folded } from '../fold';
 
 export type { RuleId };
 
@@ -237,6 +237,8 @@ function fuzzyMatches(norm: string): { rule: RuleId; start: number; end: number 
     for (const target of FUZZY_TARGETS) {
       // „cochineal red A” to E124, nie E120
       if (target.word === 'cochineal' && /^\s+red\s+a(?![a-z0-9])/.test(norm.slice(t.end))) continue;
+      // „czerwień koszenilowa A” (PL nazwa E124, barwnik syntetyczny) – też nie E120 (poprawka w Skanerze produktów 1.0)
+      if (target.rule === 'e120' && (/^\s+a(?![a-z0-9])/.test(norm.slice(t.end)) || /^[^a-z0-9]{0,3}e\s?124(?![0-9])/.test(norm.slice(t.end)))) continue;
       const tol = tolerance(target.word.length);
       const w = target.word;
       // całe słowo albo przedrostek (końcówki fleksyjne: świerszcza, mącznika…)

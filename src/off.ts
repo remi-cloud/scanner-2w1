@@ -183,7 +183,7 @@ export function checkBarcode(input: string): BarcodeCheck {
 
 async function fetchOnce(url: string, withUA: boolean, signal: AbortSignal): Promise<Response> {
   const headers: Record<string, string> = { Accept: 'application/json' };
-  if (withUA) headers['User-Agent'] = 'SkanerToksyn/1.0 (PWA)';
+  if (withUA) headers['User-Agent'] = 'SkanerProduktow/1.0 (PWA)';
   return fetch(url, { headers, signal });
 }
 

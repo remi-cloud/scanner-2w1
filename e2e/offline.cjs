@@ -9,14 +9,14 @@ const must = (c, m) => { console.log((c ? 'OK   ' : 'FAIL ') + m); if (!c) bad++
   const page = await ctx.newPage();
   await page.goto(BASE + '/');
   await page.waitForFunction(async () => { const r = await navigator.serviceWorker?.getRegistration(); return !!r?.active; }, null, { timeout: 30000 });
-  await page.waitForFunction(async () => { const ks = await caches.keys(); return ks.some((k) => k === 'toksyn-ocr-v1') && ks.some((k) => k.startsWith('toksyn-shell-')); }, null, { timeout: 90000 });
-  await page.waitForFunction(async () => (await (await caches.open('toksyn-ocr-v1')).keys()).length >= 6, null, { timeout: 90000 });
-  must(true, 'SW aktywny, cache toksyn-shell-* i toksyn-ocr-v1 (≥6 plików OCR)');
+  await page.waitForFunction(async () => { const ks = await caches.keys(); return ks.some((k) => k === 'produkty-ocr-v1') && ks.some((k) => k.startsWith('produkty-shell-')); }, null, { timeout: 90000 });
+  await page.waitForFunction(async () => (await (await caches.open('produkty-ocr-v1')).keys()).length >= 6, null, { timeout: 90000 });
+  must(true, 'SW aktywny, cache produkty-shell-* i produkty-ocr-v1 (≥6 plików OCR)');
   await page.reload();
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 20000 });
   await ctx.setOffline(true);
   await page.reload();
-  must((await page.textContent('h1')) === 'Skaner toksyn', 'offline: aplikacja się otwiera');
+  must((await page.textContent('h1')) === "Skaner produktów", 'offline: aplikacja się otwiera');
   await page.click('#btn-photo');
   await page.click('summary:has-text("Wpisz lub wklej skład")');
   await page.fill('#ocr-manual', 'Woda, E171, cukier');

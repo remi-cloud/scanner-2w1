@@ -1,7 +1,7 @@
 {
-  "name": "Skaner toksyn",
-  "short_name": "Skaner toksyn",
-  "description": "Sprawdź skład żywności, napojów, kosmetyków i chemii oraz parametry wody butelkowanej.",
+  "name": "Skaner produktów",
+  "short_name": "Skaner",
+  "description": "Jedno skanowanie: skład, ocena 0–100, dodatki, alergeny, kosmetyki, chemia, woda i składniki z owadów.",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",
@@ -10,8 +10,23 @@
   "background_color": "#f5f6f8",
   "theme_color": "#1d3b64",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

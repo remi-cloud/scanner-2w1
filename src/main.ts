@@ -23,6 +23,10 @@ import { mountCrop, type CropControl } from './crop';
 import { OCR_LANGS, PRESETS } from './langs';
 import { bindPh, isPhilippine, originHtml, phQuery, phSectionHtml } from './core/ph';
 import { initUiLang, setUiLang, t, uiLang } from './i18n';
+import { analyze as analyzeInsects, detectInText as detectInsectsInText, type Analysis as InsectAnalysis, type Hit as InsectHit } from './insect/detector';
+import { groupHits as groupInsectHits, insectPmItems, ruleTextFor } from './insect/insect-pm';
+import { t as ti } from './insect/i18n';
+import { migrateLegacyStorage } from './migrate';
 import { detectorCategory, MODES, modeFromSource, type Mode } from './product';
 import {
   evaluateWater, waterPmItems, guessWaterType, INSTRUMENT_EN, isWaterProduct, normUnit, parseAmount, parseWaterText, toMgL, waterFromNutriments, waterKeyName, WATER, WATER_KEYS,
@@ -30,8 +34,10 @@ import {
 } from './water';
 
 const app = document.getElementById('app')!;
-const APP_VERSION = '2.4';
-setStoreNamespace('toksyn');
+/** Skaner produktów 1.0 = Skaner toksyn 2.4 + Skaner owadów 3.4 w jednej aplikacji (jedno skanowanie, jeden wynik). */
+const APP_VERSION = '1.0';
+migrateLegacyStorage();
+setStoreNamespace('produkty');
 setWasmLocation(zxingWasmUrl);
 const c = (k: string, v?: Record<string, string | number>) => ct(uiLang(), k, v);
 
@@ -113,7 +119,7 @@ function loading(text: string) {
 
 /* ---------- kategoria (Żywność / Napoje / Kosmetyki / Chemia) ---------- */
 
-const MODE_KEY = 'toksyn.mode';
+const MODE_KEY = 'produkty.mode';
 let mode: Mode = (() => {
   const s = store.get(MODE_KEY);
   return (MODES as string[]).includes(s ?? '') ? (s as Mode) : 'food';
@@ -676,13 +682,18 @@ function waterHtml(w: WaterState, res: WaterResult | null): string {
 
 /** Podświetla w tekście trafienia detektora. */
 function markedText(text: string, v: ResultView): string {
-  const hits = detectInText({ text, source: '' }, detectorCategory(v.mode), { drink: v.mode === 'drinks' }).filter((h) => !h.negated && h.kind !== 'othercat');
+  const hits: { start: number; end: number; cls: string }[] = [
+    ...detectInText({ text, source: '' }, detectorCategory(v.mode), { drink: v.mode === 'drinks' })
+      .filter((h) => !h.negated && h.kind !== 'othercat')
+      .map((h) => ({ start: h.start, end: h.end, cls: '' })),
+    ...detectInsectsInText({ text, source: '' }).map((h) => ({ start: h.start, end: h.end, cls: 'ins' })),
+  ].sort((x, y) => x.start - y.start || y.end - x.end);
   if (!hits.length) return esc(text);
   let out = '';
   let pos = 0;
   for (const h of hits) {
     if (h.start < pos) continue;
-    out += esc(text.slice(pos, h.start)) + `<mark>${esc(text.slice(h.start, h.end))}</mark>`;
+    out += esc(text.slice(pos, h.start)) + `<mark${h.cls ? ` class="${h.cls}"` : ''}>${esc(text.slice(h.start, h.end))}</mark>`;
     pos = h.end;
   }
   return out + esc(text.slice(pos));
@@ -756,9 +767,105 @@ function prefsScreen() {
   $('#back').onclick = () => go(() => home());
 }
 
+/* ---------- składniki z owadów (logika ze Skanera owadów 3.4) ---------- */
+
+function insectSourceLabel(src: string): string {
+  if (/^[a-z]{2,3}$/.test(src)) {
+    let name = src;
+    try {
+      name = new Intl.DisplayNames([uiLang()], { type: 'language' }).of(src) ?? src;
+    } catch {
+      /* stary silnik */
+    }
+    return ti('src_text', { lang: name });
+  }
+  return src || ti('src_text', { lang: '–' });
+}
+
+/** Ten sam tekst składu i te same znaczniki z jednego zapytania do bazy – bez drugiego pobierania. */
+function insectAnalysis(v: ResultView): InsectAnalysis | null {
+  if (!v.product && !v.texts.length) return null;
+  return analyzeInsects({
+    texts: v.texts.map((x) => ({ text: x.text, source: insectSourceLabel(x.source) })),
+    tagLists: v.tagLists.map((x) => ({ tags: x.tags, source: ti(x.source === 'additives' ? 'src_tags_add' : 'src_tags_ing') })),
+    ocrConfidence: v.ocr?.confidence,
+  });
+}
+
+function insectNames(a: InsectAnalysis): string[] {
+  return [...new Set(groupInsectHits(a.hits).map((g) => ruleTextFor(g.hit.rule, uiLang()).title))];
+}
+
+/** Pasek na górze wyniku: werdykt owadów jednym zdaniem. */
+function insectBannerHtml(a: InsectAnalysis | null): string {
+  if (!a) return '';
+  const cls = a.verdict === 'red' ? 'red' : a.verdict === 'green' ? 'green' : 'unknown';
+  const icon = a.verdict === 'red' ? '🪲' : a.verdict === 'green' ? '✓' : '?';
+  const names = insectNames(a);
+  const head =
+    a.verdict === 'red'
+      ? ti('ins_found', { names: names.slice(0, 3).join(', ') + (names.length > 3 ? '…' : '') })
+      : a.verdict === 'green'
+        ? ti('ins_none')
+        : ti('ins_unknown');
+  return `<section class="ins-banner ins-${cls}" id="ins-banner" aria-label="${esc(ti('ins_h'))}">
+    <span class="ins-ico" aria-hidden="true">${icon}</span>
+    <div class="ins-txt"><b>${esc(head)}</b> <a href="#ins-detail" class="ins-more">${esc(ti('ins_more'))} ↓</a></div>
+  </section>`;
+}
+
+function insectContextHtml(h: InsectHit): string {
+  if (!h.before && !h.after) return `<code>${esc(h.matched)}</code>`;
+  const pre = h.before.length >= 40 ? '…' : '';
+  const post = h.after.length >= 40 ? '…' : '';
+  return `${pre}${esc(h.before)}<mark>${esc(h.matched)}</mark>${esc(h.after)}${post}`;
+}
+
+function insectHitHtml(h: InsectHit, count = 1): string {
+  const r = ruleTextFor(h.rule, uiLang());
+  return `
+    <li class="hit">
+      <div class="hit-title">${esc(r.title)}${r.latin ? ` <i>(${esc(r.latin)})</i>` : ''}${count > 1 ? ` <span class="count">×${count}</span>` : ''}</div>
+      <div class="hit-ctx">${insectContextHtml(h)}</div>
+      <div class="hit-meta">${esc(ti('matchedWord'))}: <b>${esc(h.matched)}</b> · ${esc(ti('source'))}: ${esc(h.source)}${
+        h.fuzzy ? ` · <span class="fuzzy">${esc(ti('fuzzy'))}</span>` : ''
+      }</div>
+      <p class="hit-expl">${esc(r.explanation)}</p>
+    </li>`;
+}
+
+/** Szczegóły owadów: cytaty ze składu (czerwony) albo zakres sprawdzenia (zielony) – bez słowa „bezpieczny”. */
+function insectDetailHtml(a: InsectAnalysis | null, v: ResultView): string {
+  if (!a) return '';
+  const conf = v.ocr?.confidence;
+  let body = '';
+  let head = '';
+  let icon = '❔';
+  if (a.verdict === 'red') {
+    icon = '🪲';
+    head = ti('r_red');
+    body = `<ul class="hits">${groupInsectHits(a.hits).map((g) => insectHitHtml(g.hit, g.count)).join('')}</ul><p class="fineprint">${esc(ti('r_red_note'))}</p>`;
+  } else if (a.verdict === 'green') {
+    icon = '✓';
+    head = ti('r_green');
+    body = `<p class="fineprint">${esc(ti('ins_none_scope'))}</p><p class="fineprint strong">${esc(ti('r_green_note'))}</p>${
+      a.lowConfidence ? `<p class="fineprint warnline">${esc(ti('r_green_lowocr', { conf: conf ?? 0 }))}</p>` : ''
+    }`;
+  } else {
+    head = ti('r_unknown');
+    body = `<p>${esc(v.product && !v.ocr ? ti('r_nodata') : ti('ins_unknown_why'))}</p>`;
+  }
+  const cls = a.verdict === 'red' ? 'red' : a.verdict === 'green' ? 'green' : 'unknown';
+  return `<section class="ins-detail ins-${cls}" id="ins-detail" aria-label="${esc(ti('ins_h'))}">
+    <h3><span aria-hidden="true">${icon}</span> ${esc(ti('ins_h'))}: ${esc(head)}</h3>
+    ${body}
+  </section>`;
+}
+
 function showResult(v: ResultView, keepScroll = false) {
   stopScan();
   const a = analyseView(v);
+  const ins = insectAnalysis(v);
   const p = v.product;
   const title = p ? productTitle(p) : '';
   const productCard = p
@@ -800,6 +907,8 @@ function showResult(v: ResultView, keepScroll = false) {
     flags,
     // limit wody obniża ocenę tylko dla wartości potwierdzonych z etykiety (dane mineralne w bazie bywają błędne)
     waterOverLimit: wres?.verdict === 'red' && !v.water?.fromOff,
+    // składnik z owadów potwierdzony w składzie → ocena najwyżej 24 (zasada ze Skanera owadów 3.4)
+    insect: ins ? { verdict: ins.verdict === 'red' ? 'red' : ins.verdict === 'green' ? 'green' : 'unknown' } : undefined,
     prefs,
     lang,
   });
@@ -820,13 +929,13 @@ function showResult(v: ResultView, keepScroll = false) {
   } else if (a?.lowConfidence) {
     body = `<p class="fineprint warnline">${esc(t('r_green_lowocr', { conf: conf ?? 0 }))}</p>`;
   }
-  const pmExtra = wres ? waterPmItems(wres, lang, !v.water?.fromOff) : [];
+  const pmExtra: PmItem[] = [...(wres ? waterPmItems(wres, lang, !v.water?.fromOff) : []), ...(ins ? insectPmItems(ins, lang) : [])];
   const phAuto = !!p && isPhilippine(v.code, p.countries_tags);
   const phTail = p && v.code ? originHtml(v.code, lang) + phSectionHtml(lang, { query: phQuery(title, p.brands ? String(p.brands) : ''), auto: phAuto }) : '';
   const reportHtml = renderReport(report, lang, {
     tail: phTail,
     pmExtra,
-    afterScore: (body ? `<div class="cx-note">${body}</div>` : '') + waterBlock,
+    afterScore: (body ? `<div class="cx-note">${body}</div>` : '') + insectDetailHtml(ins, v) + waterBlock,
     flagsByName,
     nutriGrade: p?.nutriscore_grade,
     showAlternatives: !!v.code && (v.mode === 'food' || v.mode === 'drinks'),
@@ -888,6 +997,7 @@ function showResult(v: ResultView, keepScroll = false) {
   screen(
     `
       ${productCard}
+      ${insectBannerHtml(ins)}
       ${modeRow}
       ${reportHtml}
       ${a ? infoHtml(a, v) : ''}
@@ -1169,12 +1279,13 @@ function about() {
       <ul><li>${esc(t('about_l1'))}</li><li>${esc(t('about_l2'))}</li><li>${esc(t('about_l3'))}</li><li>${esc(t('about_l4'))}</li></ul>
       ${formulaHtml(uiLang())}
       <h3>${esc(t('about_h3'))}</h3><p>${esc(t('about_p3'))}</p>
+      <h3>${esc(ti('ins_h'))}</h3><p>${esc(ti('about_l3'))}</p><p>${esc(ti('about_p3'))}</p>
       <h3>${esc(t('about_h7'))}</h3><p>${esc(t('about_p7'))}</p>
       <h3>${esc(t('about_h4'))}</h3><p>${esc(t('about_p4'))} <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">openfoodfacts.org</a> · <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener">openbeautyfacts.org</a> · <a href="https://world.openproductsfacts.org" target="_blank" rel="noopener">openproductsfacts.org</a></p>
       <h3>${esc(t('about_h5'))}</h3><p>${esc(t('about_p5'))}</p>
       <h3>${esc(t('about_h6'))}</h3><p>${esc(t('about_p6'))}</p>
       <p class="fineprint">${esc(t('about_verified', { d: VERIFIED, n: DATA.entries.length }))}</p>
-      <p class="fineprint">${esc(t('version'))} ${APP_VERSION}</p>
+      <p class="fineprint">${esc(t('version'))} ${APP_VERSION} · ${esc(t('about_merged'))}</p>
       <button class="btn secondary" id="back">${esc(t('back'))}</button>
       </div>`);
   $('#back').onclick = () => go(() => home());
@@ -1215,9 +1326,9 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 
 // Wejście diagnostyczne dla testów automatycznych (tylko z ?debug w adresie)
 if (new URLSearchParams(location.search).has('debug')) {
-  void Promise.all([import('./ocr'), import('./detector'), import('./core/scanner'), import('./off'), import('./langs')]).then(
-    ([ocr, det, sc, off, langs]) => {
-      (window as unknown as Record<string, unknown>).__toxinScanner = { ...ocr, ...det, ...sc, ...off, ...langs, resolveChoice };
+  void Promise.all([import('./ocr'), import('./detector'), import('./core/scanner'), import('./off'), import('./langs'), import('./insect/detector')]).then(
+    ([ocr, det, sc, off, langs, insect]) => {
+      (window as unknown as Record<string, unknown>).__toxinScanner = { ...ocr, ...det, ...sc, ...off, ...langs, resolveChoice, insect };
     },
   );
 }

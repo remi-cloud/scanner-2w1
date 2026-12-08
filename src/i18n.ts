@@ -1,10 +1,17 @@
 /** Teksty interfejsu: polski (domyślny) i angielski. Przełącznik PL | EN, wybór jest zapamiętywany. Generowane z tools/gen-i18n.py (edytuj tam). */
 export type UiLang = 'pl' | 'en';
-const KEY = 'toksyn.ui';
+const KEY = 'produkty.ui';
+const LEGACY_KEYS = ['toksyn.ui', 'skaner.ui'];
 
 export function detectUiLang(): UiLang {
   try {
-    const saved = localStorage.getItem(KEY);
+    // link z ?lang=en (albo ?lang=pl) otwiera aplikację w tym języku i zapamiętuje wybór
+    const q = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+    if (q === 'pl' || q === 'en') {
+      localStorage.setItem(KEY, q);
+      return q;
+    }
+    const saved = localStorage.getItem(KEY) ?? LEGACY_KEYS.map((k) => localStorage.getItem(k)).find((x) => x === 'pl' || x === 'en') ?? null;
     if (saved === 'pl' || saved === 'en') return saved;
   } catch {
     /* tryb prywatny */
@@ -109,8 +116,9 @@ const pl: Dict = {
   updateReady: 'Dostępna nowa wersja aplikacji.',
   updateBtn: 'Odśwież',
   version: 'Wersja',
-  appTitle: 'Skaner toksyn',
-  lead: 'Sprawdź skład żywności, napojów, kosmetyków i chemii domowej oraz parametry wody butelkowanej – w dowolnym kraju.',
+  appTitle: 'Skaner produktów',
+  lead: 'Jedno skanowanie, cała informacja: skład, ocena 0–100, dodatki, alergeny, kosmetyki, chemia domowa, woda – i czy są składniki z owadów. W dowolnym kraju.',
+  about_merged: 'łączy Skaner toksyn 2.4 i Skaner owadów 3.4',
   catLabel: 'Co sprawdzasz?',
   cat_food: 'Żywność',
   cat_drinks: 'Napoje',
@@ -204,7 +212,7 @@ const pl: Dict = {
   wn_noLimitDw: 'Brak limitu w dyrektywie 2020/2184 dla tego parametru – informacyjnie.',
   wn_bromateOzone: 'W wodzie mineralnej bromiany dotyczą tylko pozostałości po uzdatnianiu ozonem (limit {v} µg/l).',
   about_h: 'O aplikacji i źródłach',
-  about_p1: 'Skaner toksyn porównuje skład podany na etykiecie (żywność, napoje, kosmetyki, chemia domowa) z listą substancji zakazanych, ograniczonych lub sklasyfikowanych jako niebezpieczne, a dla wody butelkowanej – podane wartości z limitami.',
+  about_p1: 'Skaner produktów porównuje skład podany na etykiecie (żywność, napoje, kosmetyki, chemia domowa) z listą substancji zakazanych, ograniczonych lub sklasyfikowanych jako niebezpieczne, a dla wody butelkowanej – podane wartości z limitami.',
   about_h2: 'Jak czytać wynik',
   about_l1: 'Czerwony: substancja niedozwolona w danej kategorii w UE albo sklasyfikowana przez IARC w grupie 1. Plakietka „dopuszczone, ale klasyfikowane jako niebezpieczne (IARC)” znaczy, że podstawą jest klasyfikacja IARC zagrożenia, a prawo UE tę substancję dopuszcza (np. azotyny i azotany E249–E252 w serach z limitem, talk w kosmetykach, glifosat) – takie substancje są żółte, nie czerwone.',
   about_l2: 'Żółty: substancja dopuszczona z limitem lub ostrzeżeniem (albo IARC 2A / 2B – klasyfikacja zagrożenia, nie zakaz). Z listy składników nie da się odczytać stężenia, więc aplikacja nigdy nie twierdzi, że limit jest przekroczony. Wyjątek: woda – tam porównujemy podane wartości liczbowe z limitami.',
@@ -301,8 +309,9 @@ const en: Dict = {
   updateReady: 'A new version of the app is available.',
   updateBtn: 'Refresh',
   version: 'Version',
-  appTitle: 'Toxin scanner',
-  lead: 'Check the ingredients of food, drinks, cosmetics and household chemicals, and bottled-water values – in any country.',
+  appTitle: 'Product Scanner',
+  lead: 'One scan, all the information: ingredients, a 0–100 score, additives, allergens, cosmetics, household products, water – and whether there are insect-derived ingredients. In any country.',
+  about_merged: 'combines Toxin Scanner 2.4 and Insect Scanner 3.4',
   catLabel: 'What are you checking?',
   cat_food: 'Food',
   cat_drinks: 'Drinks',
@@ -396,7 +405,7 @@ const en: Dict = {
   wn_noLimitDw: 'No limit in Directive 2020/2184 for this parameter – information only.',
   wn_bromateOzone: 'In mineral water, bromate only refers to residues from ozone treatment (limit {v} µg/l).',
   about_h: 'About and sources',
-  about_p1: 'The Toxin scanner compares the ingredients printed on a label (food, drinks, cosmetics, household chemicals) with a list of substances that are banned, restricted or classified as hazardous, and for bottled water it compares the values you give with limits.',
+  about_p1: 'The Product Scanner compares the ingredients printed on a label (food, drinks, cosmetics, household chemicals) with a list of substances that are banned, restricted or classified as hazardous, and for bottled water it compares the values you give with limits.',
   about_h2: 'How to read the result',
   about_l1: 'Red: not permitted in this category in the EU, or classified by IARC in Group 1. The badge “legal but classified hazardous (IARC)” means the basis is the IARC hazard classification while EU law permits the substance (e.g. nitrites and nitrates E249–E252 in cheese within limits, talc in cosmetics, glyphosate) – such substances are amber, not red.',
   about_l2: 'Amber: permitted with a limit or warning (or IARC 2A / 2B – a hazard classification, not a ban). An ingredient list does not show the concentration, so the app never claims a limit is exceeded. The exception is water: there the numeric values you give are compared with the limits.',

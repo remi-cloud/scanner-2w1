@@ -1,11 +1,11 @@
 /* Service worker.
-   - toksyn-shell-<wersja>: powłoka aplikacji (zmienia się z każdą wersją, stare są usuwane),
-   - toksyn-ocr-v1: silnik Tesseract + dane językowe (trwały – NIE jest kasowany przy aktualizacji,
+   - produkty-shell-<wersja>: powłoka aplikacji (zmienia się z każdą wersją, stare są usuwane),
+   - produkty-ocr-v1: silnik Tesseract + dane językowe (trwały – NIE jest kasowany przy aktualizacji,
      więc kilkadziesiąt MB nie pobiera się ponownie). Języki spoza pol+eng są zapisywane przy pierwszym użyciu.
    Zapytania do Open Food Facts (inna domena) nie są przechwytywane – zawsze idą do sieci. */
 const VERSION = '__VERSION__';
-const SHELL = `toksyn-shell-${VERSION}`;
-const OCR = 'toksyn-ocr-v1';
+const SHELL = `produkty-shell-${VERSION}`;
+const OCR = 'produkty-ocr-v1';
 const PRECACHE_SHELL = __PRECACHE_SHELL__;
 const PRECACHE_OCR = __PRECACHE_OCR__;
 const isOcr = (pathname) => /\/(tesseract|tessdata)\//.test(pathname);
