@@ -41,7 +41,7 @@ type Dict = Record<string, string>;
 const pl: Dict = {
   scanBtn: '📷  Skanuj kod kreskowy',
   manualLabel: 'Albo wpisz numer spod kodu kreskowego',
-  manualPh: 'np. 7040110572304',
+  manualPh: 'np. 3017620422003',
   check: 'Sprawdź',
   photoBarcode: '📸  Zrób zdjęcie kodu kreskowego',
   back: 'Wróć',
@@ -234,7 +234,7 @@ const pl: Dict = {
 const en: Dict = {
   scanBtn: '📷  Scan barcode',
   manualLabel: 'Or type the number under the barcode',
-  manualPh: 'e.g. 7040110572304',
+  manualPh: 'e.g. 3017620422003',
   check: 'Check',
   photoBarcode: '📸  Take a photo of the barcode',
   back: 'Back',
