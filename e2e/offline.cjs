@@ -1,0 +1,34 @@
+// Offline: powłoka + OCR są w pamięci podręcznej; analiza tekstu działa bez sieci (poza zapytaniami do baz produktów).
+const { chromium } = require('playwright');
+const BASE = process.env.BASE || 'http://127.0.0.1:4399';
+let bad = 0;
+const must = (c, m) => { console.log((c ? 'OK   ' : 'FAIL ') + m); if (!c) bad++; };
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'pl-PL' });
+  const page = await ctx.newPage();
+  await page.goto(BASE + '/');
+  await page.waitForFunction(async () => { const r = await navigator.serviceWorker?.getRegistration(); return !!r?.active; }, null, { timeout: 30000 });
+  await page.waitForFunction(async () => { const ks = await caches.keys(); return ks.some((k) => k === 'toksyn-ocr-v1') && ks.some((k) => k.startsWith('toksyn-shell-')); }, null, { timeout: 90000 });
+  await page.waitForFunction(async () => (await (await caches.open('toksyn-ocr-v1')).keys()).length >= 6, null, { timeout: 90000 });
+  must(true, 'SW aktywny, cache toksyn-shell-* i toksyn-ocr-v1 (≥6 plików OCR)');
+  await page.reload();
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 20000 });
+  await ctx.setOffline(true);
+  await page.reload();
+  must((await page.textContent('h1')) === 'Skaner toksyn', 'offline: aplikacja się otwiera');
+  await page.click('#btn-photo');
+  await page.click('summary:has-text("Wpisz lub wklej skład")');
+  await page.fill('#ocr-manual', 'Woda, E171, cukier');
+  await page.click('#manual-analyze');
+  await page.waitForSelector('.result');
+  must(/czerwonej listy/.test(await page.textContent('.result h2')), 'offline: analiza tekstu działa (E171 → czerwony)');
+  await page.click('#act-home');
+  await page.fill('#code', '5449000000996');
+  await page.click('#manual-form button[type=submit]');
+  await page.waitForSelector('.result', { timeout: 30000 });
+  must(/Błąd połączenia/.test(await page.textContent('.result h2')), 'offline: zapytanie do bazy kończy się komunikatem o błędzie połączenia');
+  await browser.close();
+  console.log(bad ? `\n${bad} BŁĘDÓW` : '\nWSZYSTKO OK');
+  process.exit(bad ? 1 : 0);
+})();

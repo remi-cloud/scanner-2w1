@@ -1,0 +1,541 @@
+{
+ "_meta": {
+  "generated_by": "build_water.py (values parsed programmatically from fetched legal text, see sources/)",
+  "notes": [
+   "All values are legal maximum values as printed in the cited instrument. Units as in the instrument.",
+   "drinking_water_2020_2184 applies to water intended for human consumption incl. spring water and other bottled drinking water (not natural mineral water; recital 3 and Art. 2).",
+   "natural_mineral_water_2003_40 applies to natural mineral waters only (Annex I: constituents naturally present).",
+   "Parametric value for chromium (25 ug/l) applies from 12 Jan 2036; until then 50 ug/l. Lead 5 ug/l from 12 Jan 2036; until then 10 ug/l.",
+   "Sodium has no toxicological maximum in either instrument: 200 mg/l is an indicator parameter (2020/2184 Part C) and the threshold for the optional claim \"contains sodium\" (2009/54/EC Annex III)."
+  ],
+  "sources": {
+   "drinking_water": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184",
+   "natural_mineral_water": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040",
+   "mineral_water_framework": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0054"
+  }
+ },
+ "drinking_water_2020_2184": {
+  "antimony": {
+   "annex_name": "Antimony",
+   "annex_part": "I.B",
+   "value_text": "10",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 10.0
+  },
+  "arsenic": {
+   "annex_name": "Arsenic",
+   "annex_part": "I.B",
+   "value_text": "10",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 10.0
+  },
+  "benzene": {
+   "annex_name": "Benzene",
+   "annex_part": "I.B",
+   "value_text": "1,0",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 1.0
+  },
+  "benzo-a-pyrene": {
+   "annex_name": "Benzo(a)pyrene",
+   "annex_part": "I.B",
+   "value_text": "0,010",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.01
+  },
+  "bisphenol-a": {
+   "annex_name": "Bisphenol A",
+   "annex_part": "I.B",
+   "value_text": "2,5",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 2.5
+  },
+  "boron": {
+   "annex_name": "Boron",
+   "annex_part": "I.B",
+   "value_text": "1,5",
+   "unit": "mg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 1.5,
+   "note": "A parametric value of 2,4 mg/l shall be applied when desalinated water is the predominant water source of the supply system concerned or in regions where geological conditions could lead to high levels of boron in groundwater."
+  },
+  "bromate": {
+   "annex_name": "Bromate",
+   "annex_part": "I.B",
+   "value_text": "10",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 10.0
+  },
+  "cadmium": {
+   "annex_name": "Cadmium",
+   "annex_part": "I.B",
+   "value_text": "5,0",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 5.0
+  },
+  "chlorate": {
+   "annex_name": "Chlorate",
+   "annex_part": "I.B",
+   "value_text": "0,25",
+   "unit": "mg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.25,
+   "note": "A parametric value of 0,70 mg/l shall be applied where a disinfection method that generates chlorate, in particular chlorine dioxide, is used for disinfection of water intended for human consumption. Where possible, without compromising disinfection, Member States shall strive for a lower value. This parameter shall be measured only if such disinfection methods are used."
+  },
+  "chlorite": {
+   "annex_name": "Chlorite",
+   "annex_part": "I.B",
+   "value_text": "0,25",
+   "unit": "mg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.25,
+   "note": "A parametric value of 0,70 mg/l shall be applied where a disinfection method that generates chlorite, in particular chlorine dioxide, is used for disinfection of water intended for human consumption. Where possible, without compromising disinfection, Member States shall strive for a lower value. This parameter shall be measured only if such disinfection methods are used."
+  },
+  "chromium": {
+   "annex_name": "Chromium",
+   "annex_part": "I.B",
+   "value_text": "25 (from 12 Jan 2036); 50 until then",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 50.0,
+   "note": "The parametric value of 25 μg/l shall be met, at the latest, by 12 January 2036. The parametric value for chromium until that date shall be 50 μg/l.",
+   "value_from_2036_01_12": 25.0,
+   "note_current": "current legal value applied today is 50 ug/l"
+  },
+  "copper": {
+   "annex_name": "Copper",
+   "annex_part": "I.B",
+   "value_text": "2,0",
+   "unit": "mg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 2.0
+  },
+  "cyanide": {
+   "annex_name": "Cyanide",
+   "annex_part": "I.B",
+   "value_text": "50",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 50.0
+  },
+  "fluoride": {
+   "annex_name": "Fluoride",
+   "annex_part": "I.B",
+   "value_text": "1,5",
+   "unit": "mg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 1.5
+  },
+  "lead": {
+   "annex_name": "Lead",
+   "annex_part": "I.B",
+   "value_text": "5 (from 12 Jan 2036); 10 until then",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 10.0,
+   "note": "The parametric value of 5 μg/l shall be met, at the latest, by 12 January 2036. The parametric value for lead until that date shall be 10 μg/l.",
+   "value_from_2036_01_12": 5.0,
+   "note_current": "current legal value applied today is 10 ug/l"
+  },
+  "mercury": {
+   "annex_name": "Mercury",
+   "annex_part": "I.B",
+   "value_text": "1,0",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 1.0
+  },
+  "nickel": {
+   "annex_name": "Nickel",
+   "annex_part": "I.B",
+   "value_text": "20",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 20.0
+  },
+  "pah": {
+   "annex_name": "Polycyclic aromatic hydrocarbons",
+   "annex_part": "I.B",
+   "value_text": "0,10",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.1,
+   "note": "Sum of concentrations of the following specified compounds: benzo(b)fluoranthene, benzo(k)fluoranthene, benzo(ghi)perylene, and indeno(1,2,3-cd)pyrene."
+  },
+  "tetrachloroethene-trichloroethene": {
+   "annex_name": "Tetrachloroethene and Trichloroethene",
+   "annex_part": "I.B",
+   "value_text": "10",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 10.0,
+   "note": "The sum of concentrations of these two parameters."
+  },
+  "trihalomethanes-total": {
+   "annex_name": "Trihalomethanes Total",
+   "annex_part": "I.B",
+   "value_text": "100",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 100.0,
+   "note": "Where possible, without compromising disinfection, Member States shall strive for a lower parametric value. It is the sum of concentrations of the following specified compounds: chloroform, bromoform, dibromochloromethane and bromodichloromethane."
+  },
+  "vinyl-chloride": {
+   "annex_name": "Vinyl chloride",
+   "annex_part": "I.B",
+   "value_text": "0,50",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.5,
+   "note": "The parametric value of 0,50 μg/l refers to the residual monomer concentration in the water as calculated according to specifications of the maximum release from the corresponding polymer in contact with the water."
+  },
+  "dichloroethane-1-2": {
+   "annex_name": "1,2-dichloroethane",
+   "annex_part": "I.B",
+   "value_text": "3,0",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 3.0
+  },
+  "epichlorohydrin": {
+   "annex_name": "Epichlorohydrin",
+   "annex_part": "I.B",
+   "value_text": "0,10",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.1,
+   "note": "The parametric value of 0,10 μg/l refers to the residual monomer concentration in the water as calculated according to specifications of the maximum release from the corresponding polymer in contact with the water."
+  },
+  "acrylamide": {
+   "annex_name": "Acrylamide",
+   "annex_part": "I.B",
+   "value_text": "0,10",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.1,
+   "note": "The parametric value of 0,10 μg/l refers to the residual monomer concentration in the water as calculated according to specifications of the maximum release from the corresponding polymer in contact with the water."
+  },
+  "haloacetic-acids": {
+   "annex_name": "Haloacetic acids (HAAs)",
+   "annex_part": "I.B",
+   "value_text": "60",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 60.0,
+   "note": "This parameter shall be measured only when disinfection methods that can generate HAAs are used for the disinfection of water intended for human consumption. It is the sum of the following five representative substances: monochloro-, dichloro-, and trichloro-acetic acid, and mono- and dibromo-acetic acid."
+  },
+  "microcystin-lr": {
+   "annex_name": "Microcystin-LR",
+   "annex_part": "I.B",
+   "value_text": "1,0",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 1.0,
+   "note": "This parameter shall be measured only in the event of potential blooms in source water (increasing cyanobacterial cell density or bloom forming potential)."
+  },
+  "nitrate": {
+   "annex_name": "Nitrate",
+   "annex_part": "I.B",
+   "value_text": "50",
+   "unit": "mg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 50.0,
+   "note": "Member States shall ensure that the condition [nitrate]/50 + [nitrite]/3 ≤ 1, where the square brackets signify the concentrations in mg/l for nitrate (NO 3 ) and nitrite (NO 2 ), is complied with and that the parametric value of 0,10 mg/l for nitrites is complied with ex water treatment works.",
+   "combined_condition": "[nitrate]/50 + [nitrite]/3 <= 1 (mg/l); nitrite 0.10 mg/l ex water treatment works"
+  },
+  "nitrite": {
+   "annex_name": "Nitrite",
+   "annex_part": "I.B",
+   "value_text": "0,50",
+   "unit": "mg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.5,
+   "note": "Member States shall ensure that the condition [nitrate]/50 + [nitrite]/3 ≤ 1, where the square brackets signify the concentrations in mg/l for nitrate (NO 3 ) and nitrite (NO 2 ), is complied with and that the parametric value of 0,10 mg/l for nitrites is complied with ex water treatment works.",
+   "combined_condition": "[nitrate]/50 + [nitrite]/3 <= 1 (mg/l); nitrite 0.10 mg/l ex water treatment works"
+  },
+  "selenium": {
+   "annex_name": "Selenium",
+   "annex_part": "I.B",
+   "value_text": "20",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 20.0,
+   "note": "A parametric value of 30 μg/l shall be applied for regions where geological conditions could lead to high levels of selenium in groundwater."
+  },
+  "uranium": {
+   "annex_name": "Uranium",
+   "annex_part": "I.B",
+   "value_text": "30",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 30.0
+  },
+  "sum-of-pfas": {
+   "annex_name": "Sum of PFAS",
+   "annex_part": "I.B",
+   "value_text": "0,10",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.1,
+   "note": "‘Sum of PFAS’ means the sum of per- and polyfluoroalkyl substances considered a concern as regards water intended for human consumption listed in point 3 of Part B of Annex III. This is a subset of ‘PFAS Total’ substances that contain a perfluoroalkyl moiety with three or more carbons (i.e. –CnF2n–, n ≥ 3) or a perfluoroalkylether moiety with two or more carbons (i.e. –CnF2nOCmF2m–, n and m ≥ 1)."
+  },
+  "pfas-total": {
+   "annex_name": "PFAS Total",
+   "annex_part": "I.B",
+   "value_text": "0,50",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.5,
+   "note": "‘PFAS Total’ means the totality of per- and polyfluoroalkyl substances. This parametric value shall only apply once technical guidelines for monitoring this parameter are developed in accordance with Article 13(7). Member States may then decide to use either one or both of the parameters ‘PFAS Total’ or ‘Sum of PFAS’."
+  },
+  "pesticides-individual": {
+   "annex_name": "Pesticides",
+   "annex_part": "I.B",
+   "value_text": "0,10",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.1,
+   "note": "‘Pesticides’ means: —"
+  },
+  "pesticides-total": {
+   "annex_name": "Pesticides Total",
+   "annex_part": "I.B",
+   "value_text": "0,50",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part B)",
+   "value": 0.5,
+   "note": "‘Pesticides Total’ means the sum of all individual pesticides, as defined in the previous row, detected and quantified in the monitoring procedure."
+  },
+  "aluminium": {
+   "annex_name": "Aluminium",
+   "annex_part": "I.C",
+   "value_text": "200",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part C)",
+   "value": 200.0
+  },
+  "ammonium": {
+   "annex_name": "Ammonium",
+   "annex_part": "I.C",
+   "value_text": "0,50",
+   "unit": "mg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part C)",
+   "value": 0.5
+  },
+  "chloride": {
+   "annex_name": "Chloride",
+   "annex_part": "I.C",
+   "value_text": "250",
+   "unit": "mg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part C)",
+   "value": 250.0,
+   "note": "The water should not be corrosive."
+  },
+  "iron": {
+   "annex_name": "Iron",
+   "annex_part": "I.C",
+   "value_text": "200",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part C)",
+   "value": 200.0
+  },
+  "manganese": {
+   "annex_name": "Manganese",
+   "annex_part": "I.C",
+   "value_text": "50",
+   "unit": "μg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part C)",
+   "value": 50.0
+  },
+  "sodium": {
+   "annex_name": "Sodium",
+   "annex_part": "I.C",
+   "value_text": "200",
+   "unit": "mg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part C)",
+   "value": 200.0
+  },
+  "sulphate": {
+   "annex_name": "Sulphate",
+   "annex_part": "I.C",
+   "value_text": "250",
+   "unit": "mg/l",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32020L2184 (Annex I Part C)",
+   "value": 250.0,
+   "note": "The water should not be corrosive."
+  }
+ },
+ "natural_mineral_water_2003_40": {
+  "antimony": {
+   "annex_name": "Antimony",
+   "unit": "mg/l",
+   "value_text": "0,0050",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 0.005
+  },
+  "arsenic": {
+   "annex_name": "Arsenic",
+   "unit": "mg/l",
+   "value_text": "0,010 (as total)",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 0.01,
+   "note": "as total arsenic"
+  },
+  "barium": {
+   "annex_name": "Barium",
+   "unit": "mg/l",
+   "value_text": "1,0",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 1.0
+  },
+  "boron": {
+   "annex_name": "Boron",
+   "unit": "mg/l",
+   "value_text": "For the record (*)",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "note": "No maximum fixed (\"for the record\"); to be fixed after EFSA opinion (footnote to Annex I)."
+  },
+  "cadmium": {
+   "annex_name": "Cadmium",
+   "unit": "mg/l",
+   "value_text": "0,003",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 0.003
+  },
+  "chromium": {
+   "annex_name": "Chromium",
+   "unit": "mg/l",
+   "value_text": "0,050",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 0.05
+  },
+  "copper": {
+   "annex_name": "Copper",
+   "unit": "mg/l",
+   "value_text": "1,0",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 1.0
+  },
+  "cyanide": {
+   "annex_name": "Cyanide",
+   "unit": "mg/l",
+   "value_text": "0,070",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 0.07
+  },
+  "fluoride": {
+   "annex_name": "Fluorides",
+   "unit": "mg/l",
+   "value_text": "5,0",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 5.0
+  },
+  "lead": {
+   "annex_name": "Lead",
+   "unit": "mg/l",
+   "value_text": "0,010",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 0.01
+  },
+  "manganese": {
+   "annex_name": "Manganese",
+   "unit": "mg/l",
+   "value_text": "0,50",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 0.5
+  },
+  "mercury": {
+   "annex_name": "Mercury",
+   "unit": "mg/l",
+   "value_text": "0,0010",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 0.001
+  },
+  "nickel": {
+   "annex_name": "Nickel",
+   "unit": "mg/l",
+   "value_text": "0,020",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 0.02
+  },
+  "nitrate": {
+   "annex_name": "Nitrates",
+   "unit": "mg/l",
+   "value_text": "50",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 50.0
+  },
+  "nitrite": {
+   "annex_name": "Nitrites",
+   "unit": "mg/l",
+   "value_text": "0,1",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 0.1
+  },
+  "selenium": {
+   "annex_name": "Selenium",
+   "unit": "mg/l",
+   "value_text": "0,010",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex I)",
+   "value": 0.01
+  }
+ },
+ "ozone_treatment_residues_2003_40_annex_III": {
+  "dissolved-ozone": {
+   "annex_name": "Dissolved ozone",
+   "unit": "ug/l",
+   "value": 50,
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex III)"
+  },
+  "bromate": {
+   "annex_name": "Bromates",
+   "unit": "ug/l",
+   "value": 3,
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex III)"
+  },
+  "bromoform": {
+   "annex_name": "Bromoforms",
+   "unit": "ug/l",
+   "value": 1,
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Annex III)"
+  }
+ },
+ "labelling_rules": [
+  {
+   "id": "nmw-fluoride-over-1_5",
+   "text_en": "Natural mineral waters with fluoride above 1.5 mg/l must carry the words \"contains more than 1,5 mg/l of fluoride: not suitable for regular consumption by infants and children under 7 years of age\" and state the actual fluoride content.",
+   "threshold_mg_l": 1.5,
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Art. 4)"
+  },
+  {
+   "id": "nmw-ozone-label",
+   "text_en": "Natural mineral/spring waters treated with ozone-enriched air must state \"water subjected to an authorised ozone-enriched air oxidation technique\".",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003L0040 (Art. 6, 7)"
+  },
+  {
+   "id": "nmw-claim-contains-fluoride",
+   "text_en": "Optional claim \"contains fluoride\" permitted when fluoride > 1 mg/l.",
+   "threshold_mg_l": 1,
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0054 (Annex III)"
+  },
+  {
+   "id": "nmw-claim-contains-sodium",
+   "text_en": "Optional claim \"contains sodium\" when sodium > 200 mg/l.",
+   "threshold_mg_l": 200,
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0054 (Annex III)"
+  },
+  {
+   "id": "nmw-claim-low-sodium",
+   "text_en": "Optional claim \"suitable for a low-sodium diet\" when sodium < 20 mg/l.",
+   "threshold_mg_l": 20,
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0054 (Annex III)"
+  }
+ ]
+}
