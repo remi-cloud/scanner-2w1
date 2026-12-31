@@ -2,3 +2,10 @@ node_modules
 dist
 public/tessdata
 public/tesseract
+
+# Prevent committing secrets and local databases
+.env
+*.key
+master.key
+*.pem
+*.db
